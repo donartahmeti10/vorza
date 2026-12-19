@@ -1,0 +1,883 @@
+/* Interactive shop lives inside the current 3D stage. */
+.gtStudio {
+  --tray: clamp(342px, 30vw, 452px);
+}
+.gtStudio .bayMap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+.bayMap[hidden] {
+  display: none !important;
+}
+.bayPin {
+  width: 42px;
+  height: 42px;
+  pointer-events: auto;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: white;
+  isolation: isolate;
+  opacity: 0;
+  transition: opacity 0.18s;
+  visibility: hidden;
+}
+.bayPin[style*="left"] {
+  opacity: 1;
+  visibility: visible;
+}
+.bayPin i {
+  border-radius: 50%;
+  background: #161b21df;
+  font: 600 14px/28px var(--tech);
+  font-style: normal;
+  width: 29px;
+  height: 29px;
+  border: 1.4px solid #fff;
+  box-shadow:
+    0 0 0 5px #ffffff24,
+    0 3px 13px #07070980;
+  transition: 0.23s;
+}
+.bayPin span {
+  position: absolute;
+  bottom: 96%;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  pointer-events: none;
+  opacity: 0;
+  padding: 6px 9px;
+  border-radius: 3px;
+  background: #0c0d11ed;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 12px;
+  transition: 0.21s;
+}
+.bayPin:is(:focus-visible, :hover, [aria-pressed="true"]) {
+  z-index: 2;
+}
+.bayPin:is(:focus-visible, :hover, [aria-pressed="true"]) i {
+  background: #d60038;
+  box-shadow:
+    0 0 0 6px #ff165655,
+    0 2px 20px #3b0811;
+  transform: scale(1.12);
+}
+.bayPin:is(:focus-visible, :hover) span {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+.gtBuying .gtSet {
+  width: calc(100% - var(--tray));
+  left: 0;
+}
+.gtBuying .gtTop,
+.gtBuying .gtFoot {
+  right: calc(var(--tray) + var(--g));
+}
+.gtBuying .gtZoom {
+  right: calc(var(--tray) + var(--g));
+}
+.gtBuying .gtNav {
+  padding-right: 0;
+}
+.gtBuying .gtTop :is(h1, strong) {
+  font-size: min(4.7vw, 7.3svh);
+}
+.gtBuying .gtTop p,
+.gtBuying .gtNav small {
+  display: none;
+}
+.gtBuying .gtNav button {
+  font-size: 14px;
+  letter-spacing: 0.05em;
+}
+.gtBuying .gtTools {
+  gap: 4px;
+}
+.gtBuying .gtTool b {
+  display: none;
+}
+.gtBuying .gtTool:has(b) {
+  padding: 0;
+}
+.gtBuying .gtNav button:first-child svg {
+  display: none;
+}
+.gtBuying:not(.isBig) .bayBase {
+  padding-right: 93px;
+  min-height: 92px;
+}
+.gtBuy {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--tray);
+  color: #17171a;
+  background: #f7f6f4;
+  animation: bayIn 0.34s cubic-bezier(0.2, 0.7, 0.2, 1);
+  z-index: 9;
+  outline: none;
+  box-shadow: -15px 0 52px #06091140;
+}
+@keyframes bayIn {
+  from {
+    transform: translateX(26px);
+    opacity: 0;
+  }
+}
+.bayHeader,
+.bayBase,
+.bayFilters,
+.bayOrder,
+.baySummary,
+.bayQty,
+.bayNote,
+.bayBase a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.bayHeader,
+.bayBase,
+.bayOrder {
+  justify-content: space-between;
+}
+.bayHeader {
+  padding: 21px 21px 17px;
+  border-bottom: 1px solid #e8e3e2;
+  background: #fff;
+}
+.bayHeader > div {
+  margin-right: auto;
+}
+.bayHeader small,
+.baySummary small {
+  font: 600 13px/1.2 var(--tech);
+  color: #88334b;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bayHeader h3 {
+  font: 850 clamp(24px, 2.2vw, 38px)/1.1 var(--cond);
+  margin: 5px 0 0;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+.bayHeader button {
+  height: 37px;
+  padding: 0 8px;
+  border: 1px solid #e3dede;
+  border-radius: 4px;
+  gap: 6px;
+}
+.bayHeader button:hover,
+.bayQty button:hover {
+  background: #f2e8eb;
+  color: #900026;
+}
+.bayHeader svg,
+.bayOrder svg {
+  width: 17px;
+  height: 17px;
+}
+.bayFilters {
+  padding: 13px 16px 4px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bayFilters .ant-input-affix-wrapper {
+  background: white;
+  min-height: 37px;
+  height: 37px;
+  border-color: #e3dedd;
+  font-size: 13px;
+  flex: 1;
+  min-width: 128px;
+}
+.bayChoices {
+  position: relative;
+  min-width: 116px;
+  max-width: 50%;
+  width: 44%;
+}
+.bayChoices select {
+  font:
+    650 12px "Manrope Variable",
+    sans-serif;
+  color: #1e171a;
+  appearance: none;
+  background: #fff;
+  border: 1px solid #e3dedd;
+  border-radius: 5px;
+  padding: 0 23px 0 8px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  height: 37px;
+  width: 100%;
+}
+.bayChoices svg {
+  position: absolute;
+  right: 6px;
+  top: 7px;
+  width: 14px;
+  pointer-events: none;
+}
+.bayScroll {
+  overflow: auto;
+  flex: 1;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 12px 16px 16px;
+  min-height: 0;
+  scrollbar-color: #bcbbc0 transparent;
+}
+.bayNote {
+  color: #605961;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.45;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.bayNote svg {
+  flex: none;
+}
+.bayCard {
+  padding: 14px;
+  background: #fff;
+  border-radius: 7px;
+  margin: 0 0 9px;
+  border: 1px solid #e7e3e4;
+  animation: bayIn 0.38s both;
+}
+.bayCard:nth-of-type(2) {
+  animation-delay: 0.06s;
+}
+.bayCard:nth-of-type(3) {
+  animation-delay: 0.12s;
+}
+.baySummary {
+  text-align: left;
+  width: 100%;
+  justify-content: flex-start;
+  gap: 13px;
+  white-space: normal;
+}
+.baySummary > img {
+  width: clamp(66px, 5.8vw, 104px);
+  height: clamp(66px, 5.8vw, 104px);
+  object-fit: contain;
+  flex: none;
+  transition: transform 0.3s;
+}
+.baySummary:hover img {
+  transform: scale(1.075);
+}
+.baySummary > span {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+.baySummary b {
+  font:
+    750 clamp(14px, 1.08vw, 18px)/1.25 "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.baySummary .stock {
+  font-size: 12px;
+}
+.baySummary > svg {
+  margin-left: auto;
+  flex: none;
+}
+.baySummary[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+.bayInfo {
+  padding: 11px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.bayInfo button,
+.bayQuestion > button {
+  margin: 9px 0;
+  color: #900026;
+  font-size: 13px;
+  font-weight: 700;
+}
+.bayOrder {
+  margin-top: 13px;
+  border-top: 1px solid #f0eded;
+  padding-top: 12px;
+}
+.bayOrder strong {
+  font:
+    800 clamp(18px, 1.42vw, 24px)/1.2 "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+.bayAdd,
+.bayRequest,
+.bayQty {
+  background: #a2002c;
+  border-radius: 4px;
+  height: 38px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+.bayAdd,
+.bayRequest {
+  padding: 0 13px;
+}
+.bayAdd:hover,
+.bayRequest:hover {
+  background: #180b10;
+}
+.bayQty {
+  background: #f6eef1;
+  color: #71001e;
+  gap: 5px;
+  overflow: hidden;
+}
+.bayQty button {
+  width: 34px;
+  height: 100%;
+}
+.bayQty span,
+.bayBase > div {
+  animation: bayPop 0.34s ease-out;
+}
+@keyframes bayPop {
+  from {
+    transform: translateY(4px);
+    opacity: 0.3;
+  }
+}
+.gtBuy button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.bayBase {
+  background: #1b161a;
+  color: white;
+  padding: 16px 20px;
+  min-height: 66px;
+}
+.bayBase div {
+  display: grid;
+  gap: 2px;
+}
+.bayBase small {
+  font-size: 12px;
+  color: #e4d2d8;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.bayBase b {
+  font-size: 17px;
+}
+.bayBase button,
+.bayBase a {
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+.bayBase a:hover,
+.bayBase button:hover {
+  color: #ffabb9;
+}
+.bayMore {
+  padding: 12px 7px;
+  font-size: 13px;
+  font-weight: 700;
+  margin: auto;
+  gap: 6px;
+  color: #7f0025;
+}
+.bayAbsent {
+  margin: 30px auto;
+  text-align: center;
+  font-size: 14px;
+}
+.bayQuestion {
+  padding: 5px 4px 20px;
+}
+.bayQuestion h4 {
+  font-size: 21px;
+}
+.bayQuestion p,
+.bayQuestion form {
+  margin: 12px 0;
+}
+.bayQuestion form > small {
+  display: block;
+  margin: 5px 0;
+  color: #8b0026;
+}
+.bayQuestion .ant-form-item {
+  margin-bottom: 15px;
+}
+.oeCodes {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.oeCodes a {
+  font: 600 15px var(--tech);
+  padding: 3px 9px;
+  background: #eee6e9;
+  color: #820021;
+  border-radius: 3px;
+}
+.gtCount {
+  font: 600 13px/1 var(--tech);
+  padding: 4px 7px;
+  border-radius: 20px;
+  background: white;
+  color: #900026;
+}
+.gtCartMin {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gtMini {
+  color: white;
+  border: 1px solid #ffffff47;
+  background: #05040887;
+  padding: 0 11px;
+  min-height: 40px;
+  border-radius: 4px;
+  gap: 6px;
+  font-size: 13px;
+  pointer-events: auto;
+}
+.gtMini svg {
+  width: 16px;
+}
+.gtPainting .gtFloor {
+  transition: filter 0.6s;
+}
+@media (max-width: 1050px) {
+  .gtBuying .gtTop .gtTool {
+    min-width: 34px;
+    height: 34px;
+  }
+  .gtBuying .gtNav button {
+    font-size: 12px;
+  }
+  .gtBuying .gtTop {
+    top: 2%;
+  }
+  .gtBuying .gtTop .gtTag {
+    display: none;
+  }
+  .gtBuying .gtZoom {
+    display: none;
+  }
+  .gtBuying .gtPaint span {
+    display: none;
+  }
+  .gtBuying .gtLower {
+    margin-bottom: 10px;
+  }
+  .gtBuying .gtNav button {
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait), (max-width: 600px) {
+  .gtStudio.gtBuying .gtSet {
+    width: 100%;
+    inset: 1% 0 47%;
+  }
+  .gtBuying .gtFoot,
+  .gtBuying .gtTop,
+  .gtBuying .gtZoom {
+    display: none;
+  }
+  .gtStudio .gtBuy {
+    inset: auto 0 0;
+    height: 49%;
+    width: 100%;
+    border-radius: 13px 13px 0 0;
+    animation: upTray 0.32s ease-out;
+  }
+  @keyframes upTray {
+    from {
+      transform: translateY(27px);
+      opacity: 0.14;
+    }
+  }
+  .gtStudio.gtBuying .bayBase {
+    min-height: 48px;
+    padding: 7px 16px;
+  }
+  .gtStudio.gtBuying:not(.isBig) .bayBase {
+    padding-right: 80px;
+    min-height: 65px;
+  }
+  .gtInHome .gtStudio.gtBuying .bayBase {
+    padding: 8px 14px;
+    min-height: 46px;
+  }
+  .gtStudio.gtBuying .bayBase div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .bayBase small {
+    font-size: 11px;
+  }
+  .bayBase b {
+    font-size: 14px;
+  }
+  .bayHeader {
+    padding: 8px 13px;
+  }
+  .bayHeader small {
+    display: none;
+  }
+  .bayHeader h3 {
+    font-size: 22px;
+    margin: 0;
+  }
+  .bayFilters {
+    padding: 6px 12px 0;
+    gap: 6px;
+  }
+  .bayFilters .ant-input-affix-wrapper,
+  .bayChoices select {
+    height: 34px;
+    min-height: 34px;
+  }
+  .bayCard {
+    padding: 10px 12px;
+  }
+  .baySummary > img {
+    width: 62px;
+    height: 62px;
+  }
+  .baySummary b {
+    font-size: 14px;
+  }
+  .baySummary small,
+  .baySummary .stock {
+    font-size: 11px;
+  }
+  .bayOrder {
+    padding-top: 7px;
+    margin-top: 7px;
+  }
+  .bayAdd,
+  .bayRequest,
+  .bayQty {
+    height: 33px;
+    font-size: 12px;
+  }
+  .bayScroll {
+    padding: 8px 11px;
+  }
+  .bayNote {
+    font-size: 10px;
+    margin-bottom: 6px;
+  }
+  .bayPin {
+    width: 36px;
+    height: 36px;
+  }
+  .bayPin i {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+    line-height: 23px;
+  }
+  .bayPin span {
+    display: none;
+  }
+  .gtMini {
+    min-height: 38px;
+    padding: 0 7px;
+  }
+  .gtStudio:has(.gtMini) .gtPaint {
+    gap: 7px;
+  }
+  .gtStudio:has(.gtMini) .gtPaint button {
+    width: 20px;
+    height: 20px;
+  }
+  .gtCartMin {
+    gap: 4px;
+  }
+  .gtCartMin .gtGo {
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .gtStudio.gtBuying .bayBase button,
+  .gtStudio.gtBuying .bayBase a {
+    font-size: 12px;
+  }
+}
+@media (max-height: 650px) and (orientation: portrait) {
+  .gtStudio .gtBuy {
+    height: 57%;
+  }
+  .gtStudio.gtBuying .gtSet {
+    bottom: 54%;
+  }
+  .bayHeader button {
+    height: 29px;
+  }
+  .gtStudio.gtBuying .bayBase {
+    min-height: 32px;
+  }
+  .bayNote {
+    display: none;
+  }
+  .baySummary > img {
+    width: 46px;
+    height: 46px;
+  }
+  .baySummary > span {
+    gap: 1px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .gtStudio.gtBuying {
+    --tray: clamp(284px, 37vw, 350px);
+  }
+  .gtStudio.gtBuying .gtTools,
+  .gtStudio.gtBuying .gtLower {
+    display: none;
+  }
+  .gtStudio.gtBuying .gtNav {
+    margin-right: -15px;
+    flex-wrap: wrap;
+  }
+  .bayHeader {
+    padding: 6px 14px;
+  }
+  .bayHeader h3 {
+    font-size: 21px;
+  }
+  .bayHeader small {
+    display: none;
+  }
+  .gtStudio.gtBuying .bayBase {
+    min-height: 56px;
+    padding: 6px 60px 6px 13px;
+  }
+}
+
+.gtSet .gtFloor {
+  filter: brightness(calc(1 - var(--gtNight, 0) * 0.66));
+}
+.gtMotor .gtEngine {
+  cursor: crosshair;
+}
+.gtMotor .gtEngine:active {
+  cursor: grabbing;
+}
+.gtMotor .gtTop p {
+  max-width: 236px;
+}
+.gtMotor .gtTop {
+  pointer-events: none;
+}
+
+.gtStudio .bayPin:hover span {
+  color: white;
+}
+.gtStudio .bayPin:not([aria-pressed="true"]):hover i {
+  color: white;
+}
+.gtStudio .bayPin[aria-pressed="true"] {
+  color: white;
+}
+.gtShopLink .gtGo {
+  white-space: nowrap;
+}
+.magazine .spreadImage {
+  background: #111115;
+}
+.magazine .spreadImage img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.magazine.playing .spreadImage img {
+  animation:
+    circleIn 0.95s cubic-bezier(0.22, 0.8, 0.13, 1) both,
+    magDrift 9.5s ease-out both;
+}
+@keyframes magDrift {
+  from {
+    scale: 1.07;
+  }
+  to {
+    scale: 1;
+  }
+}
+.magGT {
+  position: absolute;
+  left: 5%;
+  bottom: 8%;
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 15px;
+  color: white;
+  border: 1px solid #ffffff59;
+  background: #120b0fc4;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 13px;
+  backdrop-filter: blur(7px);
+}
+.magGT:hover {
+  color: white;
+  background: #a70036;
+  border-color: #cd294a;
+}
+.magazine .slideTabs button[aria-pressed="true"] {
+  color: #ff4b72;
+  position: relative;
+}
+.magazine.playing .slideTabs button[aria-pressed="true"]:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 1px;
+  height: 2px;
+  width: 100%;
+  background: #ff2d59;
+  transform-origin: left;
+  animation: magProgress 7.4s linear both;
+}
+@keyframes magProgress {
+  from {
+    transform: scaleX(0);
+  }
+}
+.magazine:hover .slideTabs button:before,
+.magazine:focus-within .slideTabs button:before {
+  animation-play-state: paused !important;
+}
+.magazine .slideTabs button:nth-last-child(2):has(svg) {
+  margin-left: auto;
+}
+.quickLine,
+.categoryPlay,
+.railNav .categoryPlay {
+  display: none;
+}
+@media (max-width: 760px) {
+  .quickLine {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 24px;
+  }
+  .quickCategories {
+    display: flex;
+    position: relative;
+    gap: 8px;
+    overflow: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .quickCategories a {
+    white-space: nowrap;
+    background: #23191e;
+    color: white;
+    padding: 10px 16px;
+    scroll-snap-align: start;
+    font-size: 13px;
+    border-radius: 22px;
+  }
+  .quickCategories a:active {
+    background: #a50023;
+  }
+  .railNav .categoryPlay,
+  .quickLine .categoryPlay {
+    display: inline-flex;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    align-items: center;
+    border: 1px solid #d5c5cb;
+    border-radius: 50%;
+    background: white;
+    color: #75001e;
+  }
+  .categoryPlay svg,
+  .railNav .categoryPlay svg {
+    width: 15px;
+    height: 15px;
+  }
+  .home .railNav {
+    gap: 8px;
+  }
+  .magazine .spreadImage {
+    aspect-ratio: 1.6;
+  }
+  .magazine .slideTabs {
+    gap: 9px;
+  }
+  .magazine .slideTabs button {
+    min-width: 28px;
+  }
+  .magGT {
+    min-height: 37px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .magazine img,
+  .magazine .slideTabs button:before,
+  .bayCard,
+  .gtBuy {
+    animation: none !important;
+  }
+}
+
+.oeCodes a,
+.bayInfo strong {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.productDetails .inspectPart {
+  font-weight: 750;
+  color: #900026;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  font-size: 14px;
+  border-bottom: 1px solid #90002644;
+  padding: 5px 0;
+}
+.productDetails .inspectPart:hover {
+  border-color: currentColor;
+}
+.productDetails .inspectPart svg:last-child {
+  transition: transform 0.25s;
+}
+.productDetails .inspectPart:hover svg:last-child {
+  transform: translate(3px, -3px);
+}

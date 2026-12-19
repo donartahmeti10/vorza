@@ -1,0 +1,959 @@
+/* VORZA GT | photographic cyclorama */
+.gtPage {
+  background: #0f1115;
+  color: #f6f6f6;
+}
+.gtStudio {
+  position: relative;
+  isolation: isolate;
+  height: calc(100svh - var(--head));
+  min-height: 600px;
+  overflow: hidden;
+  background: #13171e;
+  color: #fff;
+  scroll-margin-top: var(--head);
+  --g: clamp(26px, 4.7vw, 108px);
+}
+.gtPage .isBig {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  height: 100dvh;
+}
+.gtInHome,
+.gtInHome .gtStudio {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  min-height: 0;
+}
+.gtInHome .gtStudio[aria-hidden="true"] {
+  pointer-events: none;
+}
+.gtInHome :is(.gtTop, .gtZoom, .gtFoot, .gtCompass, .gtPins) {
+  opacity: var(--hud);
+}
+.gtSet,
+.gtFloor,
+.gtCover,
+.gtEngine,
+.gtPins {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.gtSet {
+  bottom: 96px;
+  top: 36px;
+  height: auto;
+}
+.gtFloor {
+  height: 130%;
+  top: -10%;
+  background:
+    radial-gradient(ellipse at 55% 52%, transparent 21%, #05060c87 86%),
+    linear-gradient(
+      #14161a 0%,
+      #363f48 31%,
+      #848e96 48%,
+      #646d77 50%,
+      #34383e 63%,
+      #13171e 81%
+    );
+}
+.gtEngine {
+  touch-action: none;
+  cursor: grab;
+  outline-offset: -6px;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.gtEngine canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.gtEngine:active {
+  cursor: grabbing;
+}
+.gtCover {
+  object-fit: contain;
+  pointer-events: none;
+}
+.gtEngine.isLoaded {
+  opacity: 1;
+}
+.gtCover.isLoaded {
+  visibility: hidden;
+}
+.gtSet:after {
+  content: "";
+  position: absolute;
+  inset: -12% 0 -25%;
+  background: linear-gradient(
+    #0d0f13 0%,
+    transparent 28%,
+    transparent 67%,
+    #0c0d11 98%
+  );
+  pointer-events: none;
+}
+.gtCompass {
+  position: absolute;
+  z-index: 2;
+  left: var(--g);
+  top: 63%;
+  font: 600 14px var(--tech);
+  color: white;
+  letter-spacing: 0.09em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.gtCompass i {
+  width: 44px;
+  height: 14px;
+  border: 1px solid #ffffff9c;
+  border-radius: 50%;
+  position: relative;
+}
+.gtCompass i:before {
+  content: "";
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  width: 5px;
+  height: 5px;
+  top: 8px;
+  left: 4px;
+}
+.gtPins {
+  z-index: 2;
+  pointer-events: none;
+}
+.gtPin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  height: 43px;
+  width: 43px;
+  pointer-events: auto;
+  isolation: isolate;
+  color: #10141c;
+}
+.gtPin:before,
+.gtPin:after {
+  position: absolute;
+  content: "";
+  width: 25px;
+  height: 25px;
+  border-radius: 100%;
+  background: #fff;
+  box-shadow: 0 1px 9px #0005;
+  z-index: -1;
+  transition: 0.2s;
+}
+.gtPin:after {
+  width: 38px;
+  height: 38px;
+  background: #ffffff0d;
+  border: 1px solid #fffb;
+  box-shadow: none;
+  animation: echo 2.8s ease-out infinite;
+}
+.gtPin svg {
+  width: 16px;
+  stroke-width: 2.3;
+}
+.gtPin span {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  background: #0b0d12db;
+  color: white;
+  font-size: 12px;
+  opacity: 0;
+  transition: 0.2s;
+  pointer-events: none;
+}
+.gtPin:hover span,
+.gtPin:focus-visible span {
+  opacity: 1;
+}
+.gtPin:is(:hover, :focus-visible):before {
+  background: #b30036;
+  transform: scale(1.21);
+}
+.gtPin:is(:hover, :focus-visible) {
+  color: white;
+}
+.gtTop,
+.gtLower,
+.gtTools,
+.gtNav,
+.gtPaint,
+.gtIndex {
+  display: flex;
+  align-items: center;
+}
+.gtTop,
+.gtFoot {
+  position: absolute;
+  left: var(--g);
+  right: var(--g);
+  z-index: 4;
+  pointer-events: none;
+}
+.gtTop {
+  top: 5%;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.gtTop > div:first-child {
+  max-width: 47%;
+  text-shadow: 0 2px 24px #0003;
+}
+.gtTop :is(h1, strong) {
+  color: white;
+  display: block;
+  font: 880 clamp(50px, min(5.4vw, 8.5svh), 132px)/0.99 var(--cond);
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  margin: 12px 0 9px;
+  animation: slideInk 0.5s ease-out;
+}
+.gtTop em {
+  font-style: normal;
+  color: #fa1649;
+}
+.gtTop p,
+.gtIndex p {
+  font-size: clamp(13px, 1vw, 17px);
+  color: #f6f8fb;
+  max-width: 320px;
+  line-height: 1.48;
+  font-weight: 500;
+}
+.gtTag {
+  font: 600 13px/1.2 var(--tech);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.gtTag i {
+  display: inline-block;
+  width: 22px;
+  height: 10px;
+  transform: skewX(-32deg);
+  background: repeating-linear-gradient(
+    90deg,
+    #fa1449 0 4px,
+    transparent 4px 7px
+  );
+}
+.gtTools {
+  gap: 7px;
+  pointer-events: auto;
+}
+.gtTool,
+.gtGo {
+  min-width: 43px;
+  height: 43px;
+  border-radius: 5px;
+  background: #15171d77;
+  color: #fff;
+  border: 1px solid #ffffff3d;
+  transition: 0.22s;
+  font-size: 14px;
+}
+.gtTool svg,
+.gtGo svg {
+  height: 18px;
+  width: 18px;
+}
+.gtTool b {
+  font: 600 14px var(--tech);
+  letter-spacing: 0.08em;
+}
+.gtTool:has(b) {
+  padding: 0 12px;
+}
+.gtTool[aria-pressed="true"],
+.gtTool:hover {
+  background: #b70031;
+  border-color: #fe5076;
+}
+.gtZoom {
+  position: absolute;
+  right: var(--g);
+  top: 46%;
+  z-index: 4;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 5px;
+}
+.gtZoom button {
+  border-radius: 50%;
+}
+.gtFoot {
+  bottom: 0;
+}
+.gtFoot :is(button, a, input) {
+  pointer-events: auto;
+}
+.gtLower {
+  justify-content: space-between;
+  margin-bottom: 19px;
+}
+.gtPaint {
+  gap: 9px;
+}
+.gtPaint button {
+  background: linear-gradient(145deg, #fffd, transparent 48%, #0006), var(--c);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #fff4;
+  transition: transform 0.25s;
+}
+.gtPaint button[aria-pressed="true"] {
+  outline: 1px solid white;
+  outline-offset: 3px;
+}
+.gtPaint button:hover {
+  transform: scale(1.13);
+}
+.gtPaint span,
+.gtSlider {
+  font: 600 14px var(--tech);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-left: 8px;
+}
+.gtGo {
+  font-weight: 700;
+  display: inline-flex;
+  justify-content: center;
+  gap: 16px;
+  align-items: center;
+  background: #b90034;
+  border: 0;
+  padding: 0 22px;
+}
+.gtGo:hover {
+  background: white;
+  color: black;
+}
+.gtNav {
+  border-top: 1px solid #ffffff40;
+  justify-content: space-between;
+  padding: 0 60px 0 0;
+}
+.gtNav button {
+  height: clamp(58px, 8svh, 93px);
+  color: #c6cad0;
+  position: relative;
+  font: 600 clamp(14px, 1.1vw, 20px) var(--tech);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  gap: 11px;
+}
+.gtNav button:hover,
+.gtNav button[aria-pressed="true"] {
+  color: white;
+}
+.gtNav button:before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  background: #ff164a;
+  width: 100%;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: 0.32s;
+}
+.gtNav button[aria-pressed="true"]:before,
+.gtNav button:hover:before {
+  transform: scaleX(1);
+}
+.gtNav small {
+  color: #9ca3ab;
+  font-size: 12px;
+}
+.gtNav button[aria-pressed="true"] small {
+  color: #ff4777;
+}
+.gtSlider {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.gtSlider input {
+  width: 25vw;
+  cursor: ew-resize;
+  accent-color: #39ceee;
+}
+.gtSlice {
+  position: absolute;
+  inset: 10% auto 9%;
+  width: 2px;
+  background: linear-gradient(
+    transparent,
+    #b9f6ff 20%,
+    #b9f6ff 80%,
+    transparent
+  );
+  box-shadow: 0 0 18px #07c4ff;
+  pointer-events: none;
+  z-index: 2;
+}
+.gtSlice span {
+  position: absolute;
+  left: 50%;
+  top: 70%;
+  transform: translateX(-50%);
+  background: #08141d;
+  padding: 1px 9px;
+  font-size: 16px;
+  border: 1px solid #5be3ff;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.gtJournal {
+  padding: 82px 4.7vw 55px;
+  background: #101116;
+}
+.gtJournal h2 {
+  font: 760 clamp(36px, 4.6vw, 90px)/1 var(--cond);
+  text-transform: uppercase;
+}
+.gtIndex {
+  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.gtIndex .gtTag {
+  grid-column: 1/-1;
+  color: #ff6185;
+}
+.gtIndex p {
+  justify-self: end;
+  max-width: 396px;
+  color: #cdd0d6;
+}
+.gtFilm {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 38px auto 65px;
+}
+.gtFilm button {
+  display: block;
+  overflow: hidden;
+  position: relative;
+  color: white;
+  background: #17191f;
+  text-align: left;
+  border-bottom: 2px solid transparent;
+}
+.gtFilm button[aria-pressed="true"],
+.gtFilm button:hover {
+  border-color: #ff164a;
+}
+.gtFilm img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.31;
+  object-fit: cover;
+  transition: 0.5s;
+}
+.gtFilm b {
+  background: linear-gradient(transparent, #050608);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: absolute;
+  inset: auto 0 0;
+  padding: 40px 7% 7%;
+  font: 600 14px var(--tech);
+  color: #ff557a;
+}
+.gtFilm span {
+  font: 700 19px var(--cond);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: white;
+}
+.gtFilm svg {
+  color: white;
+  margin-left: auto;
+}
+.gtFilm button:hover img {
+  transform: scale(1.09);
+}
+.gtJournal .zoneDetail {
+  padding: 48px 0 30px;
+}
+.gtJournal .zoneDetail button {
+  margin-top: 23px;
+  color: #ff6483;
+}
+.gtCredits {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #afb4bf;
+  max-width: 820px;
+  margin-top: 33px;
+}
+.gtCredits a {
+  color: white;
+  text-decoration: underline;
+}
+.gtInHome .gtNav {
+  padding-right: 0;
+}
+@media (max-width: 900px) {
+  .gtStudio {
+    --g: 22px;
+  }
+  .gtTool {
+    min-width: 38px;
+    height: 38px;
+  }
+  .gtTool b,
+  .gtCompass {
+    display: none;
+  }
+  .gtNav button {
+    gap: 4px;
+    letter-spacing: 0.04em;
+  }
+  .gtNav small {
+    display: none;
+  }
+  .gtFilm {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .gtTop p {
+    max-width: 260px;
+  }
+}
+@media (max-width: 700px), (max-aspect-ratio: 4/5) {
+  .gtStudio {
+    --g: 5vw;
+    min-height: 515px;
+  }
+  .gtSet {
+    top: 10%;
+    bottom: 10%;
+  }
+  .gtSet:after {
+    inset: -14% 0 -15%;
+  }
+  .gtTop {
+    top: 4%;
+    display: block;
+  }
+  .gtTop > div:first-child {
+    max-width: 95%;
+  }
+  .gtTop :is(h1, strong) {
+    font-size: clamp(39px, 7.4svh, 67px);
+    margin: 10px 0 6px;
+  }
+  .gtTop p {
+    font-size: 12px;
+    max-width: 255px;
+  }
+  .gtTop .gtTag {
+    font-size: 11px;
+  }
+  .gtTools {
+    position: absolute;
+    right: 0;
+    top: 0;
+    display: grid;
+    gap: 5px;
+  }
+  .gtTool {
+    height: 33px;
+    min-width: 33px;
+    padding: 0 !important;
+  }
+  .gtTool svg {
+    width: 16px;
+  }
+  .gtZoom {
+    display: none;
+  }
+  .gtPaint {
+    gap: 10px;
+  }
+  .gtPaint button {
+    width: 24px;
+    height: 24px;
+  }
+  .gtPaint span {
+    display: none;
+  }
+  .gtGo {
+    padding: 0 12px;
+    font-size: 12px;
+    gap: 6px;
+    height: 38px;
+  }
+  .gtLower {
+    margin-bottom: 16px;
+  }
+  .gtNav {
+    padding: 0 0 52px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 0;
+  }
+  .gtNav button {
+    font-size: 13px;
+    height: 38px;
+  }
+  .gtInHome .gtNav {
+    padding: 0 0 6px;
+  }
+  .gtSlider {
+    font-size: 11px;
+    letter-spacing: 0;
+    gap: 5px;
+    margin: 0;
+  }
+  .gtSlider input {
+    width: 20vw;
+  }
+  .gtPin {
+    width: 36px;
+    height: 36px;
+  }
+  .gtPin:before {
+    width: 20px;
+    height: 20px;
+  }
+  .gtPin:after {
+    width: 29px;
+    height: 29px;
+  }
+  .gtPin svg {
+    width: 12px;
+  }
+  .gtFilm {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .gtFilm button:first-child {
+    grid-column: 1/-1;
+  }
+  .gtFilm button:first-child img {
+    aspect-ratio: 2;
+  }
+  .gtIndex {
+    display: block;
+  }
+  .gtIndex h2 {
+    margin: 12px 0;
+  }
+  .gtJournal {
+    padding: 50px 5vw;
+  }
+  .gtJournal .zoneDetail {
+    grid-template-columns: 1fr;
+  }
+  .gtPage .gtSet {
+    top: 6%;
+    bottom: 16%;
+  }
+  .gtPage .gtEngine {
+    touch-action: pan-y;
+  }
+  .gtPage .isBig .gtEngine {
+    touch-action: none;
+  }
+  .gtInHome .gtEngine {
+    touch-action: pan-y;
+  }
+}
+@media (max-height: 760px) {
+  .gtTop p {
+    max-width: 290px;
+    font-size: 12px;
+  }
+  .gtTop :is(h1, strong) {
+    font-size: min(6svh, 55px);
+  }
+  .gtLower {
+    margin-bottom: 9px;
+  }
+  .gtInHome .gtTop p {
+    display: none;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .gtStudio {
+    min-height: 0;
+    --g: 20px;
+  }
+  .gtTop {
+    display: flex;
+  }
+  .gtTools {
+    display: flex;
+    position: static;
+  }
+  .gtTop p,
+  .gtZoom,
+  .gtCompass,
+  .gtNav small {
+    display: none;
+  }
+  .gtTop :is(h1, strong) {
+    font-size: 25px;
+  }
+  .gtNav {
+    display: flex;
+    padding: 0 56px 0 0;
+  }
+  .gtNav button {
+    height: 35px;
+    font-size: 12px;
+  }
+  .gtSet,
+  .gtPage .gtSet {
+    top: 5%;
+    bottom: 16%;
+  }
+  .gtLower {
+    margin-bottom: 3px;
+  }
+  .gtGo {
+    height: 31px;
+    font-size: 12px;
+    padding: 0 10px;
+  }
+  .gtPaint button {
+    width: 20px;
+    height: 20px;
+  }
+  .gtTool {
+    min-width: 30px;
+    height: 30px;
+  }
+}
+.gtSlice {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: ew-resize;
+}
+.gtSlice:after {
+  content: "";
+  position: absolute;
+  inset: 0 -18px;
+}
+.gtSlice span {
+  user-select: none;
+}
+.gtStudio .gtTool:hover,
+.gtStudio .gtTool[aria-pressed="true"] {
+  color: white;
+}
+.gtFloor {
+  background:
+    radial-gradient(ellipse at 55% 52%, transparent 21%, #05060cbc 88%),
+    linear-gradient(
+      #14161a 0%,
+      #414950 31%,
+      #9ca4aa 48%,
+      #707881 50%,
+      #46494f 63%,
+      #13171e 81%
+    );
+}
+.gtEngine,
+.gtCover {
+  mask-image: linear-gradient(
+    transparent 0,
+    #000 11%,
+    #000 87%,
+    transparent 100%
+  );
+}
+.gtStudio.focused .gtTop > div:first-child {
+  text-shadow:
+    0 1px 2px #05060b,
+    0 0 15px #0009;
+}
+.gtStudio.focused:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at left top, #090a10bf, transparent 44%),
+    linear-gradient(transparent 72%, #07081070 84%, #0d0f13 98%);
+  pointer-events: none;
+}
+.gtStudio.focused .gtCompass {
+  display: none;
+}
+.gtStudio .gtNav button:hover,
+.gtStudio .gtPin:hover {
+  color: white;
+}
+.gtNav button:nth-child(-n + 3) {
+  position: relative;
+}
+.gtPins[hidden] {
+  display: none !important;
+}
+.gtZoom,
+.gtPin,
+.gtTools,
+.gtSlider {
+  z-index: 5;
+}
+.gtSlice {
+  z-index: 3;
+}
+.gtPins {
+  z-index: 3;
+}
+.gtInHome .gtNav:has(button:focus-visible) {
+  pointer-events: auto;
+}
+@media (max-width: 700px) {
+  .gtTop p {
+    max-width: 70vw;
+  }
+  .gtStudio .gtNav {
+    grid-template-rows: repeat(2, 38px);
+  }
+  .gtStudio .gtNav button:before {
+    width: 60%;
+  }
+  .gtTop .gtTool {
+    background: #0f101598;
+  }
+  .gtStudio:not(.focused) .gtEngine {
+    mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+  }
+  .gtTop .gtTools {
+    gap: 3px;
+  }
+  .gtSlider input {
+    min-width: 57px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .gtTop .gtTag {
+    display: none;
+  }
+  .gtTop .gtNav {
+    grid-template-rows: 1fr;
+  }
+}
+
+.studio .heatRow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin: -8px 0 10px;
+  position: relative;
+}
+.studio .heatRow small {
+  font-size: 11px;
+}
+.heatBtn {
+  font-size: 12px;
+  color: #fff;
+  border-bottom: 1px solid #d8274d;
+  height: 32px;
+  padding: 0 6px;
+}
+.heatBtn svg,
+.heatBtn:hover {
+  color: #ff7555;
+}
+.heatBtn[aria-pressed="true"] svg {
+  color: #6bd8ea;
+}
+.studio .rotor {
+  height: min(54dvh, 590px);
+}
+@media (max-width: 530px) {
+  .studio .rotor {
+    height: min(48dvh, 108vw);
+  }
+  .heatRow {
+    gap: 5px;
+  }
+  .studio .heatRow small {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 700px), (max-aspect-ratio: 4/5) {
+  .motionStage:has(.gtStudio[aria-hidden="false"]) .runNext {
+    display: none;
+  }
+  .gtInHome .gtNav {
+    padding-bottom: 9px;
+  }
+  .gtInHome .gtSet {
+    top: 8%;
+    bottom: 15%;
+  }
+}
+@media (max-width: 365px) {
+  .gtTag {
+    letter-spacing: 0.12em;
+  }
+  .gtSlider {
+    font-size: 10px;
+    gap: 3px;
+  }
+  .gtTop p {
+    max-width: 64vw;
+  }
+  .gtLower {
+    gap: 10px;
+  }
+  .gtPaint button {
+    height: 20px;
+    width: 20px;
+  }
+  .gtGo {
+    font-size: 11px;
+  }
+}
+@media (max-width: 700px) and (max-height: 720px) {
+  .gtTop p {
+    display: none;
+  }
+  .gtTools {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gtInHome .gtNav button,
+  .gtStudio .gtNav button {
+    height: 32px;
+  }
+  .gtStudio .gtNav {
+    grid-template-rows: repeat(2, 32px);
+  }
+  .gtInHome .gtSet {
+    top: 5%;
+    bottom: 18%;
+  }
+}

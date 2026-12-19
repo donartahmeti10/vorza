@@ -1,0 +1,839 @@
+/* Shop and field notes */
+.shell {
+  --card: #fff;
+  --line: #dedcda;
+}
+.shell .inner,
+.home {
+  color: #1b1518;
+}
+.shell .inner h1,
+.shopStart h2,
+.shell .block .heading h2,
+.shell .inner .block > h2,
+.suggestions h2 {
+  font: 800 clamp(37px, 3.65vw, 83px)/1 var(--cond);
+  text-transform: uppercase;
+  letter-spacing: -0.012em;
+}
+.shell .inner h1 {
+  overflow-wrap: anywhere;
+}
+.pageBand {
+  margin: -32px calc(-1 * var(--pad)) 34px;
+  position: relative;
+  isolation: isolate;
+  background: #17070e;
+  color: white;
+  padding: 32px var(--pad) 42px;
+  overflow: hidden;
+}
+.pageBand:before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      #0d090cff 4%,
+      #160810ec 36%,
+      #22091459 71%,
+      #15080e8c
+    ),
+    var(--scene, url("./tail.webp")) right 45% / min(74%, 1600px) auto no-repeat;
+  animation: zoomScene 1s cubic-bezier(0.2, 0.85, 0.24, 1) both;
+}
+.katalogu .pageBand {
+  --scene: url("./bay.webp");
+}
+.kategorite .pageBand,
+.transporti .pageBand,
+.pagesat .pageBand {
+  --scene: url("./wheel.webp");
+}
+.markat .pageBand,
+.ndihme .pageBand,
+.kontakt .pageBand {
+  --scene: url("./trim.webp");
+}
+.udhezues .pageBand,
+.preferuar .pageBand {
+  --scene: url("./alcantara.webp");
+}
+.pageBand .crumb {
+  color: #f2e9ed;
+  font-size: 12px;
+  margin-bottom: 28px;
+}
+.pageBand .crumb a:hover {
+  color: #ff5480;
+}
+.pageBand .heading {
+  margin: 0;
+}
+.pageBand .heading h1 {
+  font-size: clamp(45px, 5vw, 105px);
+}
+.pageBand .heading button {
+  color: white;
+  border-bottom: 1px solid #ff4d77;
+  padding: 10px 0;
+}
+.pageBand .heading .ant-input-affix-wrapper {
+  max-width: 310px;
+}
+@keyframes zoomScene {
+  from {
+    transform: scale(1.13);
+    opacity: 0.5;
+  }
+}
+.shell .sheet,
+.shell .refine,
+.shell .productPic,
+.shell .detailPhoto,
+.shell .categories button,
+.shell .adminGrid .dash button,
+.shell .dataTable,
+.shell .products article {
+  border-radius: 5px;
+}
+.shell .sheet,
+.adminGrid .dash button {
+  border: 1px solid #e5e1df;
+}
+.shell .refine {
+  padding: 0;
+  background: none;
+  margin-top: 0;
+  gap: 12px;
+}
+.shell .categories button {
+  background: #eeebea;
+}
+.shell .categories button:hover {
+  color: var(--red);
+  background: #efe4e6;
+}
+.shell .products article {
+  border: 0;
+  box-shadow: none;
+  padding: 0 0 12px;
+  background: transparent;
+  overflow: visible;
+}
+.shell .products article:hover {
+  transform: none;
+}
+.productPic {
+  background: linear-gradient(128deg, #ebe8e6, #f3f2f1);
+}
+.shell .products article > .like {
+  top: 12px;
+  right: 12px;
+}
+.product small,
+.sku,
+.serial {
+  font: 600 14px var(--tech);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.shell .product strong {
+  font-size: clamp(18px, 1.48vw, 33px);
+  font-weight: 650;
+}
+.shell .products .add {
+  border: 1px solid #d7d2d2;
+  border-radius: 4px;
+  color: #21151b;
+  background: none;
+}
+.shell .products .add svg {
+  color: #900026;
+}
+.shell .products .add:enabled:hover,
+.products .add:enabled:hover svg {
+  background: var(--red);
+  color: white;
+}
+.shell .products article:hover .productPic img {
+  transform: scale(1.075) rotate(-3deg);
+}
+.shell .products article .productPic img {
+  transition: transform 0.52s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.shell .categories strong {
+  overflow-wrap: anywhere;
+}
+.brandFind {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 30px;
+}
+.brandFind .ant-input-affix-wrapper {
+  max-width: 430px;
+  flex: 1;
+}
+.brandGrid {
+  gap: 1px;
+  background: #dad7d8;
+  border: 1px solid #dad7d8;
+}
+.brandGrid a {
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 0;
+  min-height: 156px;
+}
+.brandGrid a:hover {
+  background: #190b10;
+  color: white;
+}
+.brandGrid a:hover small {
+  color: #f5e9ee;
+}
+.brandGrid b {
+  font: 750 clamp(23px, 2.05vw, 41px)/1 var(--race);
+  font-variation-settings: "wdth" 97;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+.brandGrid a:hover svg {
+  transform: translate(2px, -2px);
+}
+.brandGrid svg {
+  color: #c70433;
+  transition: 0.24s;
+}
+.shell .detailGrid {
+  gap: 5vw;
+}
+.detailPhoto {
+  background: #eeebeb;
+}
+.partTools,
+.partTools div,
+.partTools button,
+.readMore,
+.compareBar,
+.comparisons section,
+.suggestions > div,
+.brandFind,
+.journal b,
+.featureTitle a,
+.nextStory,
+.featureBody .zoneList a,
+.featureBody aside > a,
+.calculator
+  > div:not(.ant-select, .ant-input-number, .ant-input-number-affix-wrapper) {
+  display: flex;
+  align-items: center;
+}
+.partTools {
+  flex-wrap: wrap;
+  gap: 14px 24px;
+}
+.partTools button {
+  gap: 8px;
+  font-size: 14px;
+}
+.partTools button[aria-pressed="true"] {
+  color: #900026;
+}
+.partTools > div {
+  gap: 12px;
+  flex-basis: 100%;
+  border-block: 1px solid var(--line);
+  padding: 14px 0;
+  line-height: 1.6;
+}
+.shell .readMore {
+  background: white;
+  gap: 15px;
+  padding-right: 15px;
+  border: 1px solid var(--line);
+  color: #170a10;
+}
+.shell .readMore:hover {
+  color: var(--red);
+}
+.readMore img {
+  width: 30%;
+  height: 94px;
+  object-fit: cover;
+  max-width: 340px;
+}
+.readMore span {
+  font-size: 17px;
+  font-family: var(--display);
+  letter-spacing: -0.02em;
+}
+.readMore small {
+  font: 600 12px var(--tech);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.readMore svg {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.markat .readMore {
+  margin-top: 40px;
+}
+.compareToggle:not(.withText) {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 36px;
+  height: 36px;
+  z-index: 1;
+  background: white;
+  border-radius: 50%;
+}
+.compareToggle[aria-pressed="true"]:not(.withText),
+.compareToggle:not(.withText):hover {
+  background: #900026;
+  color: white;
+}
+.compareBar {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #180a11;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 13px 37px #230f1945;
+  z-index: 19;
+  gap: 8px;
+}
+.compareBar button {
+  position: relative;
+}
+.compareBar button img {
+  width: 43px;
+  height: 40px;
+  background: white;
+  border-radius: 3px;
+  mix-blend-mode: normal;
+}
+.compareBar button:not(:last-child) svg {
+  position: absolute;
+  right: -3px;
+  top: -4px;
+  color: white;
+  background: #990126;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  padding: 2px;
+}
+.compareBar button:last-child {
+  color: white;
+  padding: 0 12px;
+  font-size: 14px;
+  min-height: 38px;
+  white-space: nowrap;
+}
+.comparisons {
+  align-items: stretch;
+  display: flex;
+  overflow-x: auto;
+  gap: 12px;
+  margin-top: 25px;
+}
+.comparisons section {
+  background: #f7f5f4;
+  flex: 1;
+  min-width: 180px;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+  padding: 15px;
+  gap: 6px;
+}
+.comparisons section > button:first-child {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 1;
+}
+.comparisons img {
+  height: 140px;
+  width: 100%;
+  margin: 20px 0;
+}
+.comparisons strong {
+  min-height: 56px;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.comparisons small {
+  margin-top: 12px;
+}
+.comparisons .stock {
+  margin: 8px 0 14px;
+}
+.suggestions {
+  margin: 64px 0 0;
+}
+.suggestions > div {
+  gap: 14px;
+  margin-top: 22px;
+}
+.suggestions button {
+  flex: 1;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 12px;
+  text-align: left;
+  font-size: 14px;
+}
+.suggestions small {
+  margin-top: 5px;
+}
+.suggestions button svg {
+  margin-left: auto;
+}
+.suggestions img {
+  width: 23%;
+  height: 65px;
+}
+.journal {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 60px 3vw;
+}
+.journal > a:first-child {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 4vw;
+  align-items: center;
+}
+.storyImage {
+  overflow: hidden;
+  background: #1b1015;
+  aspect-ratio: 2.03;
+}
+.storyImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+.journal a:hover img {
+  transform: scale(1.055);
+}
+.journal .serial {
+  color: #900026;
+  margin: 22px 0 10px;
+}
+.journal h2 {
+  font: 730 clamp(23px, 2.4vw, 46px)/1.07 var(--display);
+  letter-spacing: -0.048em;
+}
+.journal p {
+  font-size: 16px;
+  max-width: 40em;
+  font-weight: 450;
+  color: #63575d;
+  margin: 14px 0;
+}
+.journal b {
+  font-size: 14px;
+  gap: 8px;
+}
+.journal a:last-child {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4vw;
+  align-items: center;
+}
+.journal a:last-child .storyImage {
+  order: 2;
+}
+.featureTitle {
+  overflow: hidden;
+  isolation: isolate;
+  position: relative;
+  background: #15080c;
+  color: white;
+  padding: 48px var(--pad) 6vw;
+}
+.featureTitle:before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #0c0408ee 16%, #110507ad 47%, #17071330 90%),
+    var(--story) center 48% / cover;
+  animation: zoomScene 0.8s ease-out;
+}
+.featureTitle a {
+  gap: 8px;
+  width: max-content;
+  font-size: 14px;
+}
+.featureTitle a:hover {
+  color: #ff6589;
+}
+.featureTitle .serial {
+  margin: 7vw 0 22px;
+}
+.featureTitle h1 {
+  max-width: 14em;
+  font: 800 clamp(54px, 6vw, 120px)/1 var(--cond);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.featureBody {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 10vw;
+  padding-block: 72px 88px;
+}
+.storyText {
+  padding-left: 5vw;
+  min-width: 0;
+}
+.storyText > p {
+  font: 500 clamp(25px, 2vw, 44px)/1.28 var(--display);
+  letter-spacing: -0.035em;
+  margin-bottom: 46px;
+}
+.storyText section {
+  position: relative;
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+  margin: 28px 0;
+}
+.storyText section span {
+  position: absolute;
+  left: -5vw;
+  font: 600 20px var(--tech);
+  color: #900026;
+}
+.storyText section h2 {
+  font-size: clamp(24px, 1.85vw, 38px);
+}
+.storyText section p {
+  font-size: clamp(17px, 1.12vw, 23px);
+  margin-top: 14px;
+  line-height: 1.78;
+}
+.featureBody aside {
+  align-self: start;
+  position: sticky;
+  top: 110px;
+}
+.featureBody aside .serial {
+  color: var(--red);
+  margin-bottom: 18px;
+}
+.featureBody .zoneList a {
+  border-color: var(--line);
+  gap: 15px;
+}
+.featureBody .zoneList small {
+  color: #645960;
+}
+.featureBody aside > a {
+  justify-content: space-between;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+  padding: 19px 0;
+}
+.nextStory {
+  background: #170c11;
+  justify-content: space-between;
+  gap: 28px;
+  color: white;
+  padding: 44px var(--pad);
+}
+.nextStory b {
+  font: 700 32px var(--display);
+}
+.nextStory span {
+  font: 600 14px var(--tech);
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+}
+.nextStory:hover {
+  color: #ff7192;
+}
+.calculator {
+  padding: 22px;
+  background: #f3f0f1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.calculator svg {
+  color: #900026;
+}
+.calculator .ant-input-number,
+.calculator .ant-input-number-affix-wrapper {
+  width: 100%;
+}
+.calculator
+  > div:not(.ant-select, .ant-input-number, .ant-input-number-affix-wrapper) {
+  justify-content: space-between;
+}
+.shell .prose h3 {
+  font-family: var(--display);
+}
+.shell .prose p {
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 68ch;
+}
+.shell .prose .ant-collapse-header {
+  font-size: 17px;
+  padding-block: 23px !important;
+}
+.shell .side .chosen {
+  border-radius: 4px;
+}
+.adminBody > .heading h2 {
+  font: 780 46px/1 var(--cond);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.adminBody .dash button {
+  border-top: 3px solid #98062f;
+}
+.shell footer {
+  background: #110a0e;
+}
+.shell footer .footerGrid .logo {
+  width: clamp(130px, 16vw, 300px);
+}
+@media (min-width: 991px) and (max-width: 1350px) {
+  .shell .bar .actions .garage {
+    display: none;
+  }
+  .bar nav {
+    gap: 19px;
+  }
+
+  .bar nav a {
+    font-size: 13px;
+  }
+}
+@media (max-width: 1000px) {
+  .journal > a:first-child {
+    grid-template-columns: 1fr 1fr;
+  }
+  .brandGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .featureBody {
+    gap: 5vw;
+    grid-template-columns: 1.4fr 1fr;
+  }
+  .suggestions > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .shell .inner h1,
+  .shopStart h2,
+  .shell .block .heading h2,
+  .shell .inner .block > h2,
+  .suggestions h2 {
+    font-size: clamp(28px, 7.4vw, 42px);
+  }
+  .pageBand {
+    margin-top: -18px;
+    margin-bottom: 21px;
+    padding-block: 20px 26px;
+  }
+  .pageBand:before {
+    background-size:
+      cover,
+      auto 126%;
+    background-position: center, center;
+  }
+  .pageBand .heading h1 {
+    font-size: 34px;
+  }
+  .pageBand .crumb {
+    margin-bottom: 18px;
+  }
+  .pageBand .heading .ant-input-affix-wrapper {
+    margin-top: 10px;
+    max-width: none;
+  }
+  .shell .products article > .like,
+  .compareToggle:not(.withText) {
+    width: 29px;
+    height: 29px;
+    top: 6px;
+  }
+  .shell .products article > .like {
+    right: 6px;
+  }
+  .compareToggle:not(.withText) {
+    left: 6px;
+  }
+  .compareToggle svg {
+    width: 15px;
+  }
+  .shell .products .product strong {
+    font-size: 16px;
+  }
+  .shell .products .product small {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+  .productPic {
+    height: 41vw;
+  }
+  .product .productPic img {
+    margin-top: 14px;
+  }
+  .compareBar {
+    left: 10px;
+    transform: none;
+    padding: 7px;
+    gap: 6px;
+  }
+  .compareBar button img {
+    width: 32px;
+    height: 34px;
+  }
+  .compareBar button:last-child {
+    font-size: 12px;
+    padding: 0 4px;
+    gap: 4px;
+  }
+  .comparisons section {
+    min-width: 140px;
+    padding: 9px;
+    font-size: 12px;
+  }
+  .comparisons strong {
+    font-size: 14px;
+  }
+  .comparisons section .ant-btn {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .comparisons img {
+    height: 84px;
+  }
+  .brandGrid a {
+    min-height: 124px;
+  }
+  .brandGrid b {
+    font-size: 18px;
+  }
+  .brandFind {
+    gap: 12px;
+    font-size: 14px;
+  }
+  .journal,
+  .journal > a:first-child,
+  .journal > a:last-child {
+    display: block;
+  }
+  .journal > a {
+    display: block;
+    margin-bottom: 42px;
+  }
+  .journal p {
+    font-size: 15px;
+  }
+  .featureTitle {
+    padding-block: 24px 42px;
+  }
+  .featureTitle h1 {
+    font-size: 42px;
+  }
+  .featureTitle .serial {
+    margin: 48px 0 14px;
+  }
+  .featureBody {
+    display: block;
+    padding-block: 34px;
+  }
+  .storyText {
+    padding: 0;
+  }
+  .storyText section span {
+    position: static;
+    display: block;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  .storyText section p {
+    font-size: 16px;
+  }
+  .featureBody aside {
+    margin-top: 42px;
+  }
+  .nextStory {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+  }
+  .nextStory span {
+    grid-column: span 2;
+  }
+  .nextStory b {
+    font-size: 25px;
+  }
+  .suggestions > div {
+    grid-template-columns: 1fr;
+  }
+  .suggestions img {
+    height: 52px;
+  }
+  .partTools {
+    gap: 16px;
+    font-size: 14px;
+  }
+  .readMore span {
+    font-size: 15px;
+  }
+  .adminBody > .heading h2 {
+    font-size: 34px;
+  }
+  .adminBody .dataTable td:last-child {
+    grid-column: 2;
+  }
+  .shell .footerGrid .logo {
+    max-width: 100%;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .landing .chat {
+    right: 12px;
+    bottom: 6px;
+  }
+  .landing .bubble {
+    width: 40px;
+    height: 40px;
+  }
+  .landing .transport {
+    right: 72px;
+  }
+}
+.paused *:before,
+.paused *:after {
+  animation: none !important;
+  transition: none !important;
+}

@@ -1,0 +1,1248 @@
+/* Vorza • GT */
+:root {
+  --race: "Anybody Variable", sans-serif;
+  --cond: "Big Shoulders Display Variable", sans-serif;
+  --tech: "Rajdhani", sans-serif;
+  --head: 80px;
+  --accent: #d30a40;
+  --paper: #f8f7f5;
+}
+body {
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+.shell header {
+  height: var(--head);
+  background: #10090d;
+  box-shadow: none;
+  color: white;
+  border-bottom: 1px solid #ffffff21;
+  backdrop-filter: none;
+}
+.shell.landing header {
+  background: #10080c;
+}
+.shell .bar {
+  height: 100%;
+}
+.logo {
+  transform: none;
+  -webkit-text-stroke: 0;
+  width: 154px;
+  display: flex;
+}
+.logo svg {
+  height: auto;
+  width: 100%;
+  display: block;
+}
+.testFlag {
+  margin-left: -10px;
+  font: 600 11px var(--tech);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #ffb0bd;
+  border: 1px solid #ff9ca435;
+  padding: 1px 5px;
+  line-height: 1.4;
+}
+.bar nav {
+  margin: auto;
+  gap: clamp(20px, 2.3vw, 54px);
+}
+.bar nav a {
+  font-weight: 600;
+  color: #d5cccf;
+  font-size: 14px;
+}
+.bar nav a:hover,
+.bar nav a.active {
+  color: white;
+}
+.bar nav a:after {
+  background: #ff2b59;
+  height: 2px;
+}
+.bar .actions .garage {
+  border-color: #ffffff35;
+  color: white;
+  font-size: 13px;
+  border-radius: 4px;
+}
+.bar .actions .garage:hover {
+  background: #900026;
+}
+.bar .icon,
+.bar .ant-badge {
+  color: white;
+}
+.bar .icon:hover svg {
+  color: #ff4b70;
+}
+.landing .ribbon,
+.eksploro .ribbon {
+  display: none;
+}
+.shell:not(.landing) .ribbon {
+  background: #350513;
+  height: 30px;
+}
+.shell .loader {
+  background: #16060c;
+}
+.serial,
+.overline,
+.tracks button,
+.tracks small,
+.counter,
+.runNext span,
+.carView .zones button,
+.atelierTop button,
+.zoneInfo > a {
+  font: 600 14px/1.2 var(--tech);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+.drive {
+  height: 340svh;
+  position: relative;
+  background: #13050a;
+  --rail: 106px;
+  color: white;
+}
+.drive.manual {
+  height: calc(100svh - var(--head));
+}
+.motionStage {
+  position: sticky;
+  top: var(--head);
+  height: calc(100svh - var(--head));
+  min-height: 430px;
+  overflow: hidden;
+  isolation: isolate;
+  --scroll: 0;
+  --reveal: 0;
+  --wide: 0;
+  --toward: 0;
+  --txt: 1;
+  --hud: 0;
+}
+.cloth,
+.glow,
+.driveBody,
+.unfold,
+.unfold .carView,
+.mechanics,
+.poster {
+  position: absolute;
+  inset: 0;
+}
+.cloth {
+  background:
+    linear-gradient(90deg, #10090c 0%, #1a070ec9 24%, #29020b10 72%),
+    linear-gradient(
+      0deg,
+      #0a070a 0%,
+      transparent 30%,
+      transparent 75%,
+      #10080c 100%
+    ),
+    url("./alcantara.webp") 72% center/cover;
+  transform: scale(calc(1.02 + 0.27 * var(--scroll)))
+    translateY(calc(6% * var(--scroll)));
+  transform-origin: 75% 40%;
+  filter: saturate(0.88);
+}
+.glow {
+  background:
+    radial-gradient(ellipse 46% 72% at 72% 40%, #fe073338, transparent 80%),
+    linear-gradient(0deg, #0f070b 0%, #11070a70 12%, transparent 40%);
+}
+.driveBody {
+  bottom: var(--rail);
+}
+.introText {
+  position: absolute;
+  top: 50%;
+  left: var(--pad);
+  width: 42%;
+  z-index: 3;
+  opacity: var(--txt);
+  transform: translate(calc(-20% * var(--toward)), -48%);
+  pointer-events: none;
+}
+.introText[aria-hidden="false"] .stageActions {
+  pointer-events: auto;
+}
+.overline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  letter-spacing: 0.21em;
+  font-size: clamp(12px, 1vw, 18px);
+  color: #f1dce1;
+}
+.overline i {
+  width: 28px;
+  height: 13px;
+  transform: skewX(-30deg);
+  background: repeating-linear-gradient(
+    90deg,
+    #ff1a51 0 5px,
+    transparent 5px 9px
+  );
+}
+.copyTrack {
+  animation: slideInk 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+@keyframes slideInk {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(6px);
+  }
+}
+.copyTrack h1 {
+  font: 900 clamp(68px, min(7.65vw, 13.3svh), 170px)/0.9 var(--race);
+  font-variation-settings: "wdth" 68;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  margin: clamp(24px, 3.5svh, 45px) 0 16px;
+  white-space: nowrap;
+}
+.copyTrack h1 em {
+  display: inline-block;
+  font-style: normal;
+  transform: skewX(-11deg);
+  transform-origin: bottom left;
+  background: linear-gradient(#fff 22%, #f8e7ea 61%, #c58f9f);
+  color: transparent;
+  background-clip: text;
+}
+.copyTrack p {
+  font-size: clamp(16px, 1.24vw, 23px);
+  line-height: 1.54;
+  letter-spacing: -0.012em;
+  color: #ddcfd4;
+  width: min(85%, 23em);
+  min-height: 3.08em;
+}
+.stageActions {
+  display: flex;
+  align-items: center;
+  gap: clamp(15px, 2.3vw, 42px);
+  margin-top: clamp(22px, 4svh, 52px);
+}
+.stageActions > a,
+.stageActions > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  white-space: nowrap;
+}
+.stageActions > a {
+  height: 54px;
+  background: #c30838;
+  border-radius: 4px;
+  padding: 0 23px;
+  gap: 25px;
+  transition: 0.25s;
+}
+.stageActions > a:hover {
+  color: #21050d;
+  background: #fff;
+  transform: translateY(-3px);
+}
+.stageActions button:hover,
+.transport button:hover,
+.counter button:hover,
+.transport button:hover small {
+  color: #ff5275;
+}
+.unit {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 60%;
+  height: 100%;
+  transform: translateX(calc(-33.333% * var(--toward)));
+  opacity: clamp(0, calc(2 - 2 * var(--reveal)), 1);
+  pointer-events: none;
+  filter: drop-shadow(0 27px 24px #0c00076b);
+}
+.mechanics canvas {
+  display: block;
+}
+.poster {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.mechanics[data-ready="true"] + .poster {
+  display: none;
+}
+.unfold {
+  clip-path: circle(calc(110vmax * var(--reveal)) at 50% 50%);
+  background: #0d0508;
+  z-index: 4;
+  pointer-events: none;
+}
+.unfold:has([aria-hidden="false"]) {
+  pointer-events: auto;
+}
+.unfold h2 {
+  position: absolute;
+  top: 4%;
+  width: 100%;
+  text-align: center;
+  color: white;
+  z-index: 1;
+  letter-spacing: -0.04em;
+  font: 700 clamp(30px, 3vw, 67px)/1 var(--race);
+  opacity: var(--hud);
+  pointer-events: none;
+}
+.carImage {
+  position: relative;
+  aspect-ratio: 1942/809;
+  margin: auto;
+  isolation: isolate;
+}
+.unfold .carImage {
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  width: min(95vw, 143svh);
+  transform: translate(-50%, -50%)
+    translate(var(--carX), calc(-14% * (1 - var(--wide))))
+    scale(calc(1 + 4.5 * (1 - var(--wide))));
+  transform-origin: 23% 64%;
+}
+.carImage > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 5%,
+    #000 96%,
+    transparent
+  );
+  display: block;
+}
+.carImage:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    #0d0508,
+    transparent 16%,
+    transparent 79%,
+    #0d0508
+  );
+  pointer-events: none;
+}
+.point {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  z-index: 2;
+  isolation: isolate;
+}
+.point:before,
+.point:after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  background: white;
+  z-index: -1;
+  border-radius: 50%;
+  transition: 0.25s;
+}
+.point:after {
+  border: 1px solid white;
+  background: transparent;
+  width: 38px;
+  height: 38px;
+  animation: echo 2.6s ease-out infinite;
+}
+@keyframes echo {
+  0% {
+    scale: 0.72;
+    opacity: 0.9;
+  }
+  85%,
+  100% {
+    scale: 1.4;
+    opacity: 0;
+  }
+}
+.point[aria-pressed="true"],
+.point:hover {
+  color: white;
+}
+.point[aria-pressed="true"]:before,
+.point:hover:before {
+  background: #c60736;
+  transform: scale(1.16);
+}
+.point span {
+  position: absolute;
+  top: -20px;
+  background: #150b10d9;
+  color: white;
+  opacity: 0;
+  font-size: 12px;
+  padding: 4px 11px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.point:hover span,
+.point:focus-visible span {
+  opacity: 1;
+}
+.unfold .point,
+.unfold .zoneInfo {
+  opacity: var(--hud);
+}
+.zoneInfo,
+.zones,
+.zoneInfo > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.unfold .zoneInfo {
+  position: absolute;
+  bottom: 2%;
+  width: 100%;
+}
+.zones {
+  gap: 0;
+  background: #ffffff10;
+  border: 1px solid #ffffff21;
+  border-radius: 100px;
+  padding: 4px;
+}
+.carView .zones button {
+  padding: 12px 21px;
+  letter-spacing: 0.05em;
+  color: #e4d5da;
+  border-radius: 99px;
+}
+.zones button[aria-pressed="true"],
+.zones button:hover {
+  background: #fff;
+  color: #1c0f14;
+}
+.zoneInfo > a {
+  color: white;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #f8124c;
+  padding: 8px 0;
+}
+.zoneInfo > a:hover {
+  color: #ff7f9e;
+}
+.transport {
+  position: absolute;
+  left: var(--pad);
+  right: max(var(--pad), 105px);
+  bottom: 0;
+  height: var(--rail);
+  display: grid;
+  grid-template-columns: 1fr 3fr 0.82fr;
+  align-items: center;
+  gap: 4vw;
+  z-index: 5;
+  border-top: 1px solid #ffffff32;
+}
+.transport button,
+.atelier button {
+  color: white;
+}
+.transport:before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  width: 100%;
+  height: 2px;
+  background: #fd2855;
+  transform: scaleX(var(--scroll));
+  transform-origin: left;
+}
+.runNext {
+  justify-self: start;
+  white-space: nowrap;
+}
+.runNext svg {
+  color: #ff395f;
+}
+.runNext {
+  min-height: 36px;
+}
+.shell:not(.landing):not(.eksploro) .testFlag {
+  display: none;
+}
+.carImage .point[aria-pressed="false"]:not(:hover) {
+  color: #190912;
+}
+@keyframes hint {
+  50% {
+    translate: 0 4px;
+  }
+}
+.tracks,
+.counter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tracks button {
+  color: #ad999f;
+  letter-spacing: 0.09em;
+  font-size: 15px;
+  min-height: 44px;
+}
+.tracks small {
+  letter-spacing: 0.02em;
+  color: #b0989f;
+}
+.tracks button[aria-current="step"] {
+  color: white;
+}
+.tracks button[aria-current="step"] small {
+  color: #ff375e;
+}
+.counter {
+  gap: 20px;
+  justify-content: flex-end;
+  letter-spacing: 0.08em;
+  font-size: 15px;
+  color: #c7afb6;
+  font-variant-numeric: tabular-nums;
+}
+.counter b {
+  color: white;
+  margin-right: 3px;
+  font-weight: 600;
+}
+.counter button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #ffffff48;
+  border-radius: 50%;
+}
+.manual .transport:before {
+  display: none;
+}
+@media (min-width: 1000px) and (max-height: 740px) {
+  :root {
+    --head: 68px;
+  }
+  .drive {
+    --rail: 74px;
+  }
+  .copyTrack h1 {
+    font-size: min(7.5vw, 12.3svh);
+    margin: 18px 0 10px;
+  }
+  .stageActions {
+    margin-top: 16px;
+  }
+}
+.atelier {
+  background: #0d0508;
+  color: white;
+  padding: 60px var(--pad) 90px;
+}
+.atelierTop {
+  display: flex;
+  gap: 44px;
+  align-items: flex-end;
+  position: relative;
+  z-index: 1;
+}
+.atelierTop p {
+  max-width: 320px;
+  margin-left: auto;
+  color: #decdd2;
+}
+.atelierTop h1 {
+  font: 740 clamp(38px, 4.4vw, 100px)/1 var(--race);
+  letter-spacing: -0.055em;
+  margin: 14px 0 0;
+}
+.atelierTop button {
+  border: 1px solid #ffffff60;
+  padding: 15px 21px;
+}
+.atelierTop button:hover {
+  background: #900026;
+}
+.explorer .carImage {
+  width: min(94%, 134svh);
+}
+.zoneDetail {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 3.4vw;
+  align-items: center;
+  border-top: 1px solid #ffffff38;
+  padding-top: 46px;
+  margin-top: 56px;
+  animation: slideInk 0.6s;
+}
+.zoneDetail > img {
+  width: 100%;
+  aspect-ratio: 1.4;
+  object-fit: cover;
+}
+.zoneDetail h2 {
+  margin: 14px 0;
+}
+.zoneDetail p {
+  color: #ddcfd4;
+  margin-bottom: 20px;
+}
+.zoneDetail a {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.zoneDetail a:hover {
+  color: #fe3057;
+}
+.zoneList a {
+  border-bottom: 1px solid #ffffff24;
+  padding: 14px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.zoneList img {
+  height: 60px;
+  width: 62px;
+  border-radius: 5px;
+  background: white;
+  mix-blend-mode: normal;
+}
+.zoneList small {
+  color: #dbc3c8;
+}
+.zoneList b {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.home .finder {
+  margin: 24px auto 0;
+  box-shadow: none;
+  border: 1px solid #d7cdd1;
+  border-radius: 6px;
+}
+.shopStart {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  padding-top: 74px;
+  gap: 12px;
+}
+.shopStart .serial {
+  grid-column: span 2;
+  color: var(--red);
+}
+.shopStart a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.magazine {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  background: #140e11;
+  color: white;
+  margin-inline: calc(-1 * var(--pad));
+}
+.spreadImage {
+  position: relative;
+  min-height: clamp(380px, 32vw, 700px);
+  overflow: hidden;
+  background: #210710;
+}
+.spreadImage img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  inset: 0;
+  animation: circleIn 1s cubic-bezier(0.22, 0.8, 0.13, 1) both;
+}
+@keyframes circleIn {
+  from {
+    clip-path: circle(0% at 54% 50%);
+    transform: scale(1.3);
+  }
+  to {
+    clip-path: circle(85% at 54% 50%);
+    transform: scale(1);
+  }
+}
+.spreadCopy {
+  display: flex;
+  flex-direction: column;
+  padding: 4.6vw;
+  justify-content: space-between;
+  gap: 3.4vw;
+}
+.spreadCopy > div:nth-child(2) {
+  animation: slideInk 0.7s;
+}
+.spreadCopy .serial,
+.atelier .serial {
+  color: #ff6a84;
+}
+.spreadCopy h2 {
+  font: 800 4vw/1 var(--race);
+  font-variation-settings: "wdth" 79;
+  letter-spacing: -0.05em;
+}
+.spreadCopy p {
+  margin: 14px 0 24px;
+  color: #d5c8cd;
+  max-width: 420px;
+}
+.spreadCopy a {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+}
+.spreadCopy a:hover {
+  color: #ff637e;
+}
+.slideTabs {
+  display: flex;
+  gap: 16px;
+}
+.slideTabs button {
+  min-width: 35px;
+  height: 38px;
+  font: 600 17px var(--tech);
+  color: #b7a6ad;
+  border-bottom: 2px solid #ffffff30;
+}
+.slideTabs button[aria-pressed="true"],
+.slideTabs button:hover {
+  color: white;
+  border-color: #ff2254;
+}
+.slideTabs button:last-child {
+  margin-left: auto;
+  border-radius: 50%;
+  width: 38px;
+  border: 1px solid #ffffff63;
+}
+@media (max-width: 1110px) {
+  .shell .bar .actions .garage {
+    display: none;
+  }
+  .testFlag {
+    display: none;
+  }
+  .bar nav {
+    gap: 18px;
+  }
+  .transport {
+    gap: 2vw;
+    grid-template-columns: 1fr 3.6fr 0.8fr;
+  }
+  .tracks button,
+  .runNext span,
+  .tracks small {
+    font-size: 13px;
+  }
+  .copyTrack h1 {
+    font-size: 7.6vw;
+  }
+  .copyTrack p {
+    font-size: 15px;
+  }
+  .stageActions > a,
+  .stageActions > button {
+    font-size: 14px;
+    gap: 9px;
+  }
+  .stageActions > a {
+    padding: 0 16px;
+  }
+  .zoneDetail {
+    grid-template-columns: 1fr 1fr;
+  }
+  .zoneList {
+    grid-column: span 2;
+  }
+  .atelierTop {
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+  .magazine {
+    grid-template-columns: 1.14fr 1fr;
+  }
+}
+@media (max-width: 990px) {
+  :root {
+    --head: 70px;
+  }
+  .drive {
+    --rail: 82px;
+  }
+  .shell .bar {
+    justify-content: flex-start;
+  }
+  .bar .actions {
+    margin-left: auto;
+  }
+  .testFlag {
+    display: block;
+  }
+  .runNext span,
+  .counter span {
+    display: none;
+  }
+  .transport {
+    grid-template-columns: 42px 1fr 42px;
+    gap: 20px;
+  }
+  .tracks button {
+    gap: 5px;
+  }
+  .zoneInfo {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  .zones button {
+    font-size: 12px;
+  }
+  .carView .zones button {
+    padding: 12px;
+  }
+  .introText {
+    width: 49%;
+  }
+}
+@media (max-width: 700px), (max-aspect-ratio: 4/5) {
+  :root {
+    --head: 62px;
+  }
+  .drive {
+    height: 310svh;
+    --rail: 78px;
+  }
+  .motionStage {
+    min-height: 420px;
+  }
+  .logo {
+    width: 124px;
+  }
+  .bar {
+    gap: 12px;
+  }
+  .testFlag {
+    font-size: 9px;
+    margin-left: 1px;
+  }
+  .unit {
+    top: 44%;
+    height: 56%;
+    width: 100%;
+    right: 0;
+    transform: translateY(calc(-39% * var(--toward)));
+  }
+  .introText {
+    top: 4.5%;
+    transform: translateY(calc(-20% * var(--toward)));
+    width: 90%;
+  }
+  .copyTrack h1 {
+    font-size: min(14vw, 9.35svh);
+    line-height: 0.88;
+    margin: 1.6svh 0 1.2svh;
+  }
+  .overline {
+    font-size: 11px;
+    gap: 10px;
+  }
+  .overline i {
+    width: 19px;
+    height: 11px;
+  }
+  .copyTrack p {
+    width: 94%;
+    font-size: clamp(13px, 1.65svh, 17px);
+    line-height: 1.4;
+    min-height: 2.8em;
+  }
+  .stageActions {
+    margin-top: 1.7svh;
+    gap: 20px;
+  }
+  .stageActions > a,
+  .stageActions > button {
+    font-size: 13px;
+    gap: 10px;
+  }
+  .stageActions > a {
+    height: 43px;
+    padding: 0 16px;
+  }
+  .cloth {
+    background-position: 62% center;
+    background-image:
+      linear-gradient(
+        180deg,
+        #10080c 0%,
+        #14060999 35%,
+        transparent 67%,
+        #14060c 100%
+      ),
+      url("./alcantara.webp");
+  }
+  .transport {
+    left: var(--pad);
+    right: 72px;
+    gap: 9px;
+    grid-template-columns: 1fr auto;
+  }
+  .tracks button,
+  .tracks small {
+    font-size: clamp(9px, 2.7vw, 13px);
+    letter-spacing: 0.04em;
+  }
+  .tracks button {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .runNext {
+    position: absolute;
+    bottom: calc(100% + 7px);
+    left: 0;
+  }
+  .runNext span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+  .runNext svg {
+    width: 14px;
+  }
+  .counter button {
+    width: 32px;
+    height: 32px;
+  }
+  .landing .chat {
+    right: 12px;
+    bottom: 16px;
+  }
+  .unfold h2 {
+    top: 12%;
+    font-size: 8vw;
+  }
+  .unfold .carImage {
+    width: 100vw;
+    top: 45%;
+  }
+  .unfold .zoneInfo {
+    bottom: 7%;
+  }
+  .carView .zones button {
+    font-size: 11px;
+    padding: 11px 8px;
+  }
+  .point {
+    width: 37px;
+    height: 37px;
+  }
+  .point:before {
+    width: 19px;
+    height: 19px;
+  }
+  .point:after {
+    width: 26px;
+    height: 26px;
+  }
+  .point span {
+    display: none;
+  }
+  .point svg {
+    width: 13px;
+  }
+  .zoneInfo {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .zoneInfo > a {
+    font-size: 13px;
+  }
+  .atelier {
+    padding-block: 30px 50px;
+  }
+  .atelierTop {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .atelierTop p {
+    margin: 0;
+    font-size: 14px;
+  }
+  .explorer .carImage {
+    width: 100vw;
+    margin: 14px calc(-1 * var(--pad)) 10px;
+  }
+  .zoneDetail {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 32px;
+    padding-top: 30px;
+  }
+  .zoneDetail > img {
+    aspect-ratio: 2;
+  }
+  .zoneList {
+    grid-column: auto;
+  }
+  .zoneList a {
+    font-size: 13px;
+  }
+  .zoneList img {
+    width: 44px;
+    height: 48px;
+  }
+  .shopStart {
+    padding-top: 40px;
+    grid-template-columns: 1fr;
+  }
+  .shopStart .serial {
+    grid-column: auto;
+    font-size: 12px;
+  }
+  .shopStart a {
+    font-size: 13px;
+  }
+  .magazine {
+    grid-template-columns: 1fr;
+  }
+  .spreadImage {
+    min-height: 0;
+    aspect-ratio: 2;
+  }
+  .spreadCopy {
+    padding: 30px var(--pad);
+    gap: 24px;
+  }
+  .spreadCopy h2 {
+    font-size: 34px;
+  }
+  .spreadCopy p {
+    font-size: 14px;
+    margin: 10px 0 20px;
+  }
+}
+@media (max-height: 720px) and (max-width: 700px) {
+  .unit {
+    height: 49%;
+    top: 50%;
+  }
+  .drive {
+    --rail: 66px;
+  }
+  .copyTrack h1 {
+    font-size: min(12vw, 8.8svh);
+  }
+  .copyTrack p {
+    font-size: 12px;
+  }
+  .stageActions > a {
+    height: 38px;
+  }
+  .runNext {
+    bottom: 100%;
+  }
+  .landing .chat {
+    bottom: 10px;
+  }
+}
+@media (max-width: 370px) {
+  .carView .zones button {
+    padding: 9px 6px;
+    font-size: 10px;
+  }
+  .bar .testFlag {
+    display: none;
+  }
+  .copyTrack p {
+    font-size: 12px;
+  }
+  .stageActions {
+    gap: 14px;
+  }
+  .stageActions > a {
+    padding: 0 12px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --head: 50px;
+  }
+  .drive {
+    --rail: 50px;
+  }
+  .motionStage {
+    min-height: 0;
+  }
+  .introText {
+    top: 48%;
+    transform: translateY(-50%);
+    width: 48%;
+  }
+  .copyTrack h1 {
+    font-size: min(7vw, 12svh);
+    margin: 10px 0;
+  }
+  .copyTrack p {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  .stageActions {
+    margin-top: 10px;
+    gap: 12px;
+  }
+  .stageActions > a,
+  .stageActions > button {
+    font-size: 12px;
+  }
+  .stageActions > a {
+    height: 36px;
+  }
+  .unit {
+    top: 0;
+    width: 55%;
+    height: 100%;
+    transform: translateX(calc(-40% * var(--toward)));
+  }
+  .unfold .carImage {
+    top: 40%;
+    width: 98svh;
+  }
+  .unfold h2,
+  .runNext {
+    display: none;
+  }
+  .transport {
+    grid-template-columns: 1fr auto;
+    right: 84px;
+  }
+  .tracks button {
+    flex-direction: row;
+    align-items: center;
+  }
+  .unfold .zoneInfo {
+    flex-direction: row;
+    bottom: 1%;
+  }
+  .carView .zones button {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+}
+
+.copyTrack h1 {
+  font-family: var(--cond);
+  font-weight: 850;
+  letter-spacing: -0.025em;
+  word-spacing: 0.05em;
+  font-variation-settings: normal;
+  line-height: 0.97;
+  font-size: min(8vw, 13.5svh);
+}
+.copyTrack h1 em {
+  padding-right: 0.08em;
+}
+.copyTrack p {
+  max-width: 21em;
+}
+.zoneHint {
+  display: none;
+}
+@media (max-width: 700px), (max-aspect-ratio: 4/5) {
+  .copyTrack h1 {
+    font-size: min(16.7vw, 9.3svh);
+  }
+  .copyTrack p {
+    max-width: 27em;
+  }
+  .unfold h2 {
+    top: 8%;
+  }
+  .unfold .carImage {
+    top: 39%;
+  }
+  .unfold .zoneInfo {
+    bottom: 6%;
+  }
+  .zoneHint {
+    display: block;
+    position: absolute;
+    text-align: center;
+    top: 59%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(86vw, 410px);
+    font-size: 14px;
+    color: white;
+    opacity: var(--hud);
+  }
+  .zoneHint p {
+    font-size: 13px;
+    color: #d9c1ca;
+    margin-top: 6px;
+    line-height: 1.45;
+  }
+}
+@media (max-height: 735px) and (max-width: 700px) {
+  .copyTrack h1 {
+    font-size: 8.25svh;
+  }
+  .zoneHint {
+    top: 55%;
+  }
+  .zoneHint p {
+    font-size: 12px;
+  }
+  .unfold .carImage {
+    top: 35%;
+  }
+  .unfold .zoneInfo {
+    gap: 10px;
+    bottom: 3%;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .zoneHint {
+    display: none;
+  }
+  .copyTrack h1 {
+    font-size: 11svh;
+  }
+}
