@@ -11,7 +11,7 @@ npm ci --legacy-peer-deps
 npm start
 ```
 
-Open the URL shown in the terminal. For a production build use `npm run build`, or publish the prebuilt static site from `demo/` using Netlify Drop. Use an HTTP server, not a direct file link.
+Open the URL shown in the terminal. For a production build use `npm run build`, or download [the prebuilt Netlify ZIP](demo/Vorza-Netlify-Portfolio.zip), extract it, and upload the extracted folder using Netlify Drop. Use an HTTP server, not a direct file link.
 
 ## Demo boundaries
 
