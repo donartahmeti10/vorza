@@ -1,0 +1,19 @@
+VORZA / GT — 3D asset credits
+
+"BMW m4 CSL 2023" by Black Snow
+https://sketchfab.com/3d-models/bmw-m4-csl-2023-26d05968e63b4fc28205cbb9abb0ea41
+https://sketchfab.com/BlackSnow02
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Optimized GLB distributed in the BMW M4 CSL configurator by AshishB2000.
+https://github.com/AshishB2000/bmw-m4-csl-configurator/blob/main/ATTRIBUTION.md
+The optimized source uses deduplication, pruning, welding, texture resizing and Meshopt compression.
+
+VORZA adaptations include reauthored materials, studio lighting, wheels and articulating parts, procedural brake assembly, engine details, plaque, camera motion, section shader and rendered WebP views. Selected views and snapshots use this same model.
+
+"Studio Small 09" environment by Poly Haven, CC0
+https://polyhaven.com/a/studio_small_09
+https://creativecommons.org/publicdomain/zero/1.0/
+
+BMW, M4 and CSL belong to their respective trademark owner. This visualization is independent, without endorsement from the manufacturer or model creators. The illustrations do not establish compatibility of any component or serve as service instructions.
